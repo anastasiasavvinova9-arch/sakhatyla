@@ -1,0 +1,508 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Саха тыла · Якутский с нуля</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: system-ui, 'Segoe UI', Roboto, 'Helvetica Neue', sans-serif;
+        }
+
+        body {
+            background: linear-gradient(145deg, #f8f5f0 0%, #ede8e0 100%);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 1.5rem;
+            color: #1e2a2a;
+        }
+
+        .app-container {
+            max-width: 1000px;
+            width: 100%;
+            background: rgba(255, 255, 255, 0.7);
+            backdrop-filter: blur(12px);
+            border-radius: 3rem;
+            box-shadow: 0 25px 40px -15px rgba(0, 20, 10, 0.3), 0 0 0 1px rgba(255, 255, 255, 0.6) inset;
+            padding: 2rem 2rem 2.2rem;
+            border: 1px solid #fff9ee;
+        }
+
+        h1 {
+            font-size: 2.2rem;
+            font-weight: 700;
+            letter-spacing: -0.01em;
+            color: #1e3a3a;
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+            margin-bottom: 0.25rem;
+            justify-content: center;
+        }
+
+        .subhead {
+            text-align: center;
+            color: #4d5e5e;
+            font-size: 1rem;
+            margin-bottom: 2.2rem;
+            font-weight: 400;
+            border-bottom: 2px dashed #cbd5cc;
+            padding-bottom: 1.1rem;
+        }
+
+        .tabs {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 0.7rem;
+            margin-bottom: 2.5rem;
+        }
+
+        .tab-btn {
+            background: #e6e1d8;
+            border: none;
+            padding: 0.85rem 1.9rem;
+            border-radius: 60px;
+            font-size: 1.05rem;
+            font-weight: 600;
+            color: #2c3e3e;
+            cursor: pointer;
+            transition: all 0.25s ease;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.03), 0 0 0 1px #d6d0c4;
+            letter-spacing: 0.2px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .tab-btn i {
+            font-style: normal;
+            font-size: 1.3rem;
+            line-height: 1;
+        }
+
+        .tab-btn:hover {
+            background: #d9d2c5;
+            transform: scale(1.01);
+        }
+
+        .tab-btn.active {
+            background: #2e5e4e;
+            color: white;
+            box-shadow: 0 8px 18px -6px #2e5e4e80, 0 0 0 1px #1d3e31;
+        }
+
+        .panel {
+            display: none;
+            animation: fade 0.35s ease;
+        }
+
+        .panel.active {
+            display: block;
+        }
+
+        @keyframes fade {
+            from { opacity: 0.4; transform: translateY(8px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* --- Блок 1: звуки и буквы --- */
+        .sound-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(105px, 1fr));
+            gap: 1rem;
+            margin-top: 1.5rem;
+            margin-bottom: 1.8rem;
+        }
+
+        .sound-card {
+            background: #fefcf8;
+            border-radius: 28px;
+            padding: 1.2rem 0.5rem 1rem;
+            text-align: center;
+            box-shadow: 0 6px 14px rgba(0,0,0,0.03), 0 0 0 1px #e7e0d4;
+            transition: 0.2s;
+            cursor: pointer;
+            border-bottom: 4px solid #cfd9d2;
+        }
+
+        .sound-card:hover {
+            background: #fffdf9;
+            border-bottom-color: #7d9b8c;
+            transform: translateY(-3px);
+        }
+
+        .sound-letter {
+            font-size: 2.8rem;
+            font-weight: 800;
+            color: #1e3a3a;
+            line-height: 1.2;
+        }
+
+        .sound-desc {
+            font-size: 0.85rem;
+            color: #4f625b;
+            font-weight: 500;
+            background: #eae5db;
+            display: inline-block;
+            padding: 0.25rem 0.8rem;
+            border-radius: 30px;
+            margin-top: 0.6rem;
+            letter-spacing: 0.2px;
+        }
+
+        .sound-note {
+            background: #eef3ef;
+            border-radius: 24px;
+            padding: 1.2rem 1.8rem;
+            font-size: 1rem;
+            color: #23463a;
+            border-left: 8px solid #5f8b78;
+            line-height: 1.6;
+            margin: 1.8rem 0 0.5rem;
+        }
+
+        .sound-note strong {
+            color: #1d3a2e;
+        }
+
+        /* --- Блок 2: фразы --- */
+        .phrase-list {
+            display: flex;
+            flex-direction: column;
+            gap: 1rem;
+            margin-top: 1.6rem;
+        }
+
+        .phrase-item {
+            background: #fefcf8;
+            border-radius: 30px;
+            padding: 1.3rem 1.8rem;
+            box-shadow: 0 5px 12px rgba(0,0,0,0.02), 0 0 0 1px #e7e0d4;
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: space-between;
+            transition: 0.15s;
+            border-left: 8px solid #cfd9d2;
+        }
+
+        .phrase-item:hover {
+            border-left-color: #2e5e4e;
+            background: #fffdf9;
+        }
+
+        .phrase-yakut {
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: #1d3a2e;
+            letter-spacing: -0.3px;
+        }
+
+        .phrase-russian {
+            font-size: 1.1rem;
+            color: #526a60;
+            background: #f0ede6;
+            padding: 0.4rem 1.2rem;
+            border-radius: 40px;
+            font-weight: 500;
+        }
+
+        .phrase-hint {
+            font-size: 0.85rem;
+            color: #6f7e77;
+            margin-top: 0.3rem;
+            width: 100%;
+            font-style: italic;
+        }
+
+        /* --- Блок 3: порядок предложений --- */
+        .sentence-example {
+            background: #faf8f3;
+            border-radius: 32px;
+            padding: 1.8rem 2rem;
+            box-shadow: 0 8px 18px -6px rgba(0,0,0,0.08), 0 0 0 1px #e2dbcf;
+            margin-bottom: 2rem;
+        }
+
+        .sentence-row {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            gap: 0.7rem 1.2rem;
+            margin: 1.2rem 0;
+        }
+
+        .word-chip {
+            background: white;
+            padding: 0.7rem 1.6rem;
+            border-radius: 60px;
+            font-size: 1.3rem;
+            font-weight: 600;
+            color: #1e3a3a;
+            box-shadow: 0 3px 8px rgba(0,0,0,0.03), 0 0 0 1px #d9d2c5;
+            transition: 0.1s;
+        }
+
+        .word-chip .translation {
+            font-size: 0.85rem;
+            font-weight: 400;
+            color: #6a7c74;
+            margin-left: 10px;
+        }
+
+        .arrow {
+            font-size: 1.8rem;
+            color: #9aab9f;
+            font-weight: 300;
+            margin: 0 0.2rem;
+        }
+
+        .rule-badge {
+            background: #2e5e4e;
+            color: white;
+            padding: 0.3rem 1.2rem;
+            border-radius: 50px;
+            font-weight: 600;
+            font-size: 0.9rem;
+            letter-spacing: 0.3px;
+            display: inline-block;
+        }
+
+        .note-box {
+            background: #eef1ea;
+            padding: 1rem 1.8rem;
+            border-radius: 20px;
+            font-size: 1rem;
+            color: #2a4238;
+            border-left: 6px solid #a7b9ac;
+            margin-top: 1.8rem;
+        }
+
+        .note-box i {
+            font-style: normal;
+            font-weight: 600;
+            color: #1f4a38;
+        }
+
+        /* кнопки-переключатели внутри контента не нужны, оставим только табы */
+        @media (max-width: 600px) {
+            .app-container { padding: 1.5rem 1.2rem; border-radius: 2rem; }
+            h1 { font-size: 1.8rem; }
+            .tab-btn { padding: 0.6rem 1.2rem; font-size: 0.95rem; }
+            .sound-grid { grid-template-columns: repeat(auto-fill, minmax(85px, 1fr)); }
+            .sound-letter { font-size: 2.2rem; }
+            .phrase-item { flex-direction: column; align-items: flex-start; gap: 0.8rem; }
+            .phrase-russian { align-self: flex-start; }
+            .word-chip { font-size: 1.1rem; padding: 0.5rem 1.2rem; }
+            .arrow { font-size: 1.4rem; }
+        }
+    </style>
+</head>
+<body>
+<div class="app-container">
+    <h1>🌿 Саха тыла · с нуля</h1>
+    <div class="subhead">якутский язык для начинающих · три ступени</div>
+
+    <div class="tabs">
+        <button class="tab-btn active" data-tab="tab1"><i>🔤</i> Звуки и буквы</button>
+        <button class="tab-btn" data-tab="tab2"><i>💬</i> Базовые фразы</button>
+        <button class="tab-btn" data-tab="tab3"><i>📐</i> Порядок слов</button>
+    </div>
+
+    <!-- ПАНЕЛЬ 1: ЗВУКИ И БУКВЫ -->
+    <div id="tab1" class="panel active">
+        <div class="sound-grid">
+            <div class="sound-card"><div class="sound-letter">А</div><div class="sound-desc">[а]</div></div>
+            <div class="sound-card"><div class="sound-letter">Б</div><div class="sound-desc">[б]</div></div>
+            <div class="sound-card"><div class="sound-letter">В</div><div class="sound-desc">[в]</div></div>
+            <div class="sound-card"><div class="sound-letter">Г</div><div class="sound-desc">[г]</div></div>
+            <div class="sound-card"><div class="sound-letter">Д</div><div class="sound-desc">[д]</div></div>
+            <div class="sound-card"><div class="sound-letter">Е</div><div class="sound-desc">[е]</div></div>
+            <div class="sound-card"><div class="sound-letter">Ё</div><div class="sound-desc">[ё]</div></div>
+            <div class="sound-card"><div class="sound-letter">Ж</div><div class="sound-desc">[ж]</div></div>
+            <div class="sound-card"><div class="sound-letter">З</div><div class="sound-desc">[з]</div></div>
+            <div class="sound-card"><div class="sound-letter">И</div><div class="sound-desc">[и]</div></div>
+            <div class="sound-card"><div class="sound-letter">Й</div><div class="sound-desc">[й]</div></div>
+            <div class="sound-card"><div class="sound-letter">К</div><div class="sound-desc">[к]</div></div>
+            <div class="sound-card"><div class="sound-letter">Ҕ</div><div class="sound-desc">[ɣ]</div></div>
+            <div class="sound-card"><div class="sound-letter">Л</div><div class="sound-desc">[л]</div></div>
+            <div class="sound-card"><div class="sound-letter">М</div><div class="sound-desc">[м]</div></div>
+            <div class="sound-card"><div class="sound-letter">Н</div><div class="sound-desc">[н]</div></div>
+            <div class="sound-card"><div class="sound-letter">Ҥ</div><div class="sound-desc">[ŋ]</div></div>
+            <div class="sound-card"><div class="sound-letter">О</div><div class="sound-desc">[о]</div></div>
+            <div class="sound-card"><div class="sound-letter">Ө</div><div class="sound-desc">[ø]</div></div>
+            <div class="sound-card"><div class="sound-letter">П</div><div class="sound-desc">[п]</div></div>
+            <div class="sound-card"><div class="sound-letter">Р</div><div class="sound-desc">[р]</div></div>
+            <div class="sound-card"><div class="sound-letter">С</div><div class="sound-desc">[с]</div></div>
+            <div class="sound-card"><div class="sound-letter">Һ</div><div class="sound-desc">[h]</div></div>
+            <div class="sound-card"><div class="sound-letter">Т</div><div class="sound-desc">[т]</div></div>
+            <div class="sound-card"><div class="sound-letter">У</div><div class="sound-desc">[у]</div></div>
+            <div class="sound-card"><div class="sound-letter">Ү</div><div class="sound-desc">[y]</div></div>
+            <div class="sound-card"><div class="sound-letter">Ф</div><div class="sound-desc">[ф]</div></div>
+            <div class="sound-card"><div class="sound-letter">Х</div><div class="sound-desc">[х]</div></div>
+            <div class="sound-card"><div class="sound-letter">Ц</div><div class="sound-desc">[ц]</div></div>
+            <div class="sound-card"><div class="sound-letter">Ч</div><div class="sound-desc">[ч]</div></div>
+            <div class="sound-card"><div class="sound-letter">Ш</div><div class="sound-desc">[ш]</div></div>
+            <div class="sound-card"><div class="sound-letter">Щ</div><div class="sound-desc">[щ]</div></div>
+            <div class="sound-card"><div class="sound-letter">Ъ</div><div class="sound-desc">тв. знак</div></div>
+            <div class="sound-card"><div class="sound-letter">Ы</div><div class="sound-desc">[ы]</div></div>
+            <div class="sound-card"><div class="sound-letter">Ь</div><div class="sound-desc">мягк. знак</div></div>
+            <div class="sound-card"><div class="sound-letter">Э</div><div class="sound-desc">[э]</div></div>
+            <div class="sound-card"><div class="sound-letter">Ю</div><div class="sound-desc">[ю]</div></div>
+            <div class="sound-card"><div class="sound-letter">Я</div><div class="sound-desc">[я]</div></div>
+        </div>
+        <div class="sound-note">
+            <strong>🔊 Особые звуки якутского языка:</strong> Ҕ (ɣ), Ҥ (ŋ), Ө (ø), Һ (h), Ү (y).<br>
+            Буквы <strong>Ҕ, Ҥ, Ө, Һ, Ү</strong> передают звуки, которых нет в русском. 
+            Попробуйте произнести: <strong>Ҕ</strong> — как украинское «г» (гортанное), 
+            <strong>Ҥ</strong> — как «нг» в слове «гангстер», 
+            <strong>Ө</strong> — как «ё» без начального «й», 
+            <strong>Һ</strong> — лёгкий выдох, 
+            <strong>Ү</strong> — как «ю» без «й» (губы трубочкой).
+        </div>
+    </div>
+
+    <!-- ПАНЕЛЬ 2: БАЗОВЫЕ ФРАЗЫ -->
+    <div id="tab2" class="panel">
+        <div class="phrase-list">
+            <div class="phrase-item">
+                <span class="phrase-yakut">Эһиги үтүө күн!</span>
+                <span class="phrase-russian">Добрый день!</span>
+                <div class="phrase-hint">досл. «Ваш добрый день» — приветствие</div>
+            </div>
+            <div class="phrase-item">
+                <span class="phrase-yakut">Хайдах олоробут?</span>
+                <span class="phrase-russian">Как дела?</span>
+                <div class="phrase-hint">неформальное, среди друзей</div>
+            </div>
+            <div class="phrase-item">
+                <span class="phrase-yakut">Мин аатым ...</span>
+                <span class="phrase-russian">Меня зовут ...</span>
+                <div class="phrase-hint">вставьте имя</div>
+            </div>
+            <div class="phrase-item">
+                <span class="phrase-yakut">Баһыыба / Махтал</span>
+                <span class="phrase-russian">Спасибо</span>
+                <div class="phrase-hint">«баһыыба» — разговорное, «махтал» — торжественное</div>
+            </div>
+            <div class="phrase-item">
+                <span class="phrase-yakut">Кэмитиэ!</span>
+                <span class="phrase-russian">Извините / Простите</span>
+                <div class="phrase-hint">при обращении или лёгкой провинности</div>
+            </div>
+            <div class="phrase-item">
+                <span class="phrase-yakut">Доҕор, көмөлөс!</span>
+                <span class="phrase-russian">Друг, помоги!</span>
+                <div class="phrase-hint">обращение за помощью</div>
+            </div>
+            <div class="phrase-item">
+                <span class="phrase-yakut">Мин саха тылын үөрэтэбин</span>
+                <span class="phrase-russian">Я изучаю якутский язык</span>
+                <div class="phrase-hint">полезная фраза для практики</div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ПАНЕЛЬ 3: ПОРЯДОК СЛОВ -->
+    <div id="tab3" class="panel">
+        <div class="sentence-example">
+            <div class="rule-badge">Порядок слов: SOV (подлежащее → дополнение → сказуемое)</div>
+            <div class="sentence-row">
+                <span class="word-chip">Мин <span class="translation">я</span></span>
+                <span class="arrow">→</span>
+                <span class="word-chip">аһы <span class="translation">еду</span></span>
+                <span class="arrow">→</span>
+                <span class="word-chip">сиим <span class="translation">ем</span></span>
+            </div>
+            <p style="color: #3a5748; font-weight: 500; font-size: 1.1rem; margin-top: 0.2rem;">
+                «Мин аһы сиим» — Я ем еду.
+            </p>
+        </div>
+
+        <div class="sentence-example" style="background: #f3f2ec;">
+            <div class="rule-badge" style="background: #476b5c;">Сказуемое всегда в конце</div>
+            <div class="sentence-row">
+                <span class="word-chip">Кыыс <span class="translation">девочка</span></span>
+                <span class="arrow">→</span>
+                <span class="word-chip">утуйар <span class="translation">спит</span></span>
+            </div>
+            <p style="color: #3a5748; font-weight: 500; font-size: 1.1rem;">
+                «Кыыс утуйар» — Девочка спит.
+            </p>
+        </div>
+
+        <div class="sentence-example" style="background: #f3f2ec;">
+            <div class="rule-badge" style="background: #476b5c;">Определение перед определяемым</div>
+            <div class="sentence-row">
+                <span class="word-chip">үтүө <span class="translation">добрый</span></span>
+                <span class="arrow">→</span>
+                <span class="word-chip">киһи <span class="translation">человек</span></span>
+            </div>
+            <p style="color: #3a5748; font-weight: 500; font-size: 1.1rem;">
+                «Үтүө киһи» — добрый человек.
+            </p>
+        </div>
+
+        <div class="note-box">
+            <i>📌 Важно:</i> в якутском языке, как и во многих тюркских, 
+            глагол-сказуемое ставится в самый конец предложения. 
+            Вопрос образуется с помощью вопросительных частиц (дуо, эйиэхэ и др.), 
+            а отрицание — с помощью частицы «суох» или аффиксов.
+        </div>
+    </div>
+</div>
+
+<script>
+    (function() {
+        const tabs = document.querySelectorAll('.tab-btn');
+        const panels = {
+            tab1: document.getElementById('tab1'),
+            tab2: document.getElementById('tab2'),
+            tab3: document.getElementById('tab3')
+        };
+
+        // Переключение вкладок
+        function switchTab(tabId) {
+            // скрыть все панели
+            Object.values(panels).forEach(p => p.classList.remove('active'));
+            // убрать active со всех кнопок
+            tabs.forEach(btn => btn.classList.remove('active'));
+
+            // показать нужную панель
+            if (panels[tabId]) panels[tabId].classList.add('active');
+            // подсветить кнопку
+            const activeBtn = Array.from(tabs).find(btn => btn.dataset.tab === tabId);
+            if (activeBtn) activeBtn.classList.add('active');
+        }
+
+        // Навесить обработчики
+        tabs.forEach(btn => {
+            btn.addEventListener('click', (e) => {
+                const tabId = btn.dataset.tab;
+                switchTab(tabId);
+            });
+        });
+
+        // Дополнительный клик по звуковым карточкам — микро-анимация (просто для отклика)
+        const soundCards = document.querySelectorAll('.sound-card');
+        soundCards.forEach(card => {
+            card.addEventListener('click', () => {
+                // лёгкая визуальная обратная связь
+                card.style.transform = 'scale(0.96)';
+                card.style.borderBottomColor = '#2e5e4e';
+                setTimeout(() => {
+                    card.style.transform = '';
+                    card.style.borderBottomColor = '';
+                }, 150);
+            });
+        });
+    })();
+</script>
+</body>
+</html>
